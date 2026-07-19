@@ -1,0 +1,43 @@
+schema: spec-driven
+
+context: |
+  Project: curva-soberanos-ar (Argentine sovereign bond curve analytics).
+  Tech stack (planned, no code yet): Python 3.12+, uv, pandas, numpy, requests/httpx, Streamlit.
+  Testing: pytest via `uv run pytest`.
+  Data sources: BCRA public API (REM inflation expectations, monetary stats),
+  Argentine sovereign bond prices (AL/GD hard-dollar series + CER bonds; price
+  source TBD during design).
+  Audience: local capital-markets fintech recruiters (portfolio project).
+
+strict_tdd: true
+
+testing:
+  test_command: "uv run pytest"
+  framework: pytest
+  status: planned # no test suite exists yet — project has no code
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes (e.g. swapping a price data source)
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+    - Treat external data sources (BCRA API, bond price provider) as system boundaries requiring explicit contract scenarios
+  design:
+    - Document architecture decisions with rationale, especially data source selection
+    - Note rate limits / auth requirements for external APIs
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    guidelines:
+      - Follow existing code patterns once established
+      - Prefer pandas vectorized operations over row-wise loops
+    tdd: true
+    test_command: "uv run pytest"
+  verify:
+    test_command: "uv run pytest"
+    build_command: ""
+    coverage_threshold: 80
+  archive:
+    - Warn before merging destructive deltas
